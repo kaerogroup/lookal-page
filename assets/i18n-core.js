@@ -415,6 +415,18 @@
     "Cara beriklan": "How to advertise"
   });
 
+  Object.assign(translations, {
+    "TAWARAN HUJUNG TAHUN": "YEAR-END OFFER",
+    "Diskaun 50% untuk slot iklan LOOKaL.": "50% off LOOKaL advertising slots.",
+    "Promosi yang sedang dipaparkan pada skrin rangkaian LOOKaL.": "A promotion currently running on LOOKaL network screens.",
+    "Premium · 15 saat": "Premium · 15 seconds",
+    "Extended · 30 saat": "Extended · 30 seconds",
+    "Paparan tiga zon": "Three-zone display",
+    "Skrin penuh": "Fullscreen",
+    "Harga promosi yang diiklankan adalah bagi satu lokasi sehari. Tarikh tamat, kelayakan dan harga akhir perlu disahkan dengan LOOKaL sebelum tempahan. Harga dalam platform mungkin belum memaparkan diskaun ini.": "Advertised promotional rates are per location per day. Confirm expiry date, eligibility and final price with LOOKaL before booking. Platform prices may not yet reflect this discount.",
+    "Tuntut tawaran melalui WhatsApp": "Claim offer via WhatsApp"
+});
+
   const reverse = Object.fromEntries(Object.entries(translations).map(([bm,en]) => [en,bm]));
   const reverseAttrs = Object.fromEntries(Object.entries(attrTranslations).map(([bm,en]) => [en,bm]));
 
