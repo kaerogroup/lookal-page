@@ -234,6 +234,20 @@
 #main .home-gallery .location-card .location-media{aspect-ratio:4/3;min-height:0}
 #main .home-gallery .location-card .location-media img{width:100%;height:100%;object-fit:cover}
 </style>
+<style id="lookal-year-end-promo-style">
+.lookal-promo{margin:0 0 24px;padding:clamp(18px,3vw,28px);background:#fff;border:1px solid #e0d4ca;border-top:4px solid #d9232e;border-radius:12px;color:#232226;box-shadow:0 7px 22px rgba(30,20,20,.06)}
+.lookal-promo-head h3{font-size:clamp(1.35rem,3vw,2rem);margin:4px 0 6px;letter-spacing:-.025em}
+.lookal-promo-head p{color:#5e5a55;margin:0 0 16px;font-size:.93rem}
+.lookal-promo-kicker{display:block;color:#b91822;font-size:.73rem;font-weight:800;letter-spacing:.1em}
+.lookal-promo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lookal-promo-grid>div{padding:14px;background:#f8f5ef;border:1px solid #e8ddd6;border-radius:9px;display:grid;gap:6px}
+.lookal-promo-grid strong{font-size:.85rem;line-height:1.3}
+.lookal-promo-grid span{font-size:.78rem;white-space:nowrap}.lookal-promo-grid s{color:#777}.lookal-promo-grid b{font-size:clamp(1.45rem,3vw,2.15rem);color:#bc1721}
+.lookal-promo-grid small{font-size:.76rem;color:#5d5957}.lookal-promo-terms{margin:14px 0;font-size:.78rem;line-height:1.6;color:#66605c}
+.lookal-promo-cta{display:inline-flex;background:#d9232e;color:#fff!important;padding:11px 16px;border-radius:8px;text-decoration:none;font-size:.87rem;font-weight:800}
+.lookal-promo-cta:hover{background:#a51b23}
+@media(max-width:590px){.lookal-promo-grid{grid-template-columns:1fr}.lookal-promo-grid>div{grid-template-columns:1fr auto;align-items:center;gap:2px 12px}.lookal-promo-grid small{grid-column:1 / -1}.lookal-promo-grid b{font-size:1.65rem}.lookal-promo-cta{display:flex;justify-content:center;text-align:center}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Langkau ke kandungan utama</a>
@@ -271,8 +285,18 @@
   <section id="harga" class="home-pricing">
     <div class="wrap">
       <div class="shead"><span class="home-kicker">PILIH FORMAT</span><h2>Pilih paparan yang sesuai dengan kempen.</h2><p>Harga jelas. Anda tentukan lokasi dan hari; semak jumlah akhir ketika menyediakan kempen.</p></div>
+      <aside class="lookal-promo" id="tawaran-hujung-tahun" aria-label="Tawaran hujung tahun LOOKaL">
+  <div class="lookal-promo-head"><span class="lookal-promo-kicker">TAWARAN HUJUNG TAHUN</span><h3>Diskaun 50% untuk slot iklan LOOKaL.</h3><p>Promosi yang sedang dipaparkan pada skrin rangkaian LOOKaL.</p></div>
+  <div class="lookal-promo-grid" aria-label="Harga promosi mengikut slot">
+    <div><strong>Basic · 8 saat</strong><span><s>RM2</s> <b>RM1</b> / hari</span><small>Paparan tiga zon</small></div>
+    <div><strong>Premium · 15 saat</strong><span><s>RM4</s> <b>RM2</b> / hari</span><small>Skrin penuh</small></div>
+    <div><strong>Extended · 30 saat</strong><span><s>RM6</s> <b>RM3</b> / hari</span><small>Skrin penuh</small></div>
+  </div>
+  <p class="lookal-promo-terms">Harga promosi yang diiklankan adalah bagi satu lokasi sehari. Tarikh tamat, kelayakan dan harga akhir perlu disahkan dengan LOOKaL sebelum tempahan. Harga dalam platform mungkin belum memaparkan diskaun ini.</p>
+  <a class="lookal-promo-cta" href="https://wa.me/60123533587?text=Salam%2C%20saya%20ingin%20menuntut%20tawaran%20hujung%20tahun%20LOOKaL%2050%25.%20Sila%20sahkan%20harga%2C%20lokasi%20dan%20tempoh%20sah." target="_blank" rel="noopener noreferrer">Tuntut tawaran melalui WhatsApp</a>
+</aside>
       <div class="quest-pricing" role="region" aria-label="Pilihan harga iklan 8, 15 dan 30 saat" tabindex="0">
-        <article class="quest-tier basic-live"<span class="tier-name">Basic · 8 saat</span><div class="tier-price">RM2 <span>/ hari</span></div><p>Paparan tiga zon untuk kempen setempat.</p></article>
+        <article class="quest-tier basic-live"><span class="tier-name">Basic · 8 saat</span><div class="tier-price">RM2 <span>/ hari</span></div><p>Paparan tiga zon untuk kempen setempat.</p></article>
         <article class="quest-tier featured"><span class="tier-name">Premium Fullscreen · 15 saat</span><div class="tier-price">RM4 <span>/ hari</span></div><p>Skrin penuh selama 15 saat. Untuk satu tawaran atau mesej utama yang ringkas.</p></article>
         <article class="quest-tier"><span class="tier-name">Premium Extended Fullscreen · 30 saat</span><div class="tier-price">RM6 <span>/ hari</span></div><p>Skrin penuh selama 30 saat. Lebih ruang masa untuk memperkenalkan produk atau perkhidmatan.</p></article>
       </div>
