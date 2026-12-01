@@ -218,7 +218,7 @@ check(locHtml.includes('<h1>Lokasi skrin iklan digital LOOKaL di Dungun.</h1>'),
 const indexedUrls = [...sitemap.matchAll(/<loc>(https:\/\/lookal\.tech\/[^<]*)<\/loc>/g)].map(m => m[1]);
 check(indexedUrls.length > 0, 'sitemap includes canonical URLs');
 check(new Set(indexedUrls).size === indexedUrls.length, 'sitemap has no duplicate URLs');
-check(!indexedUrls.includes('https://lookal.tech/motion/'), 'external Motion rewrite is excluded from canonical sitemap');
+check(!indexedUrls.includes('https://lookal.tech/motion/'), 'unreleased Motion is excluded from canonical sitemap');
 for (const url of indexedUrls) {
   const pathname = new URL(url).pathname;
   const output = pathname === '/' ? 'index.html' : pathname.replace(/^\//,'') + 'index.html';
@@ -251,3 +251,6 @@ check(advertHtml.includes('Apa itu iklan offline, dan bagaimana ia melengkapkan 
 check(locHtml.includes('iklan kedai atau promosi perniagaan'), 'location page uses natural-language local search intent');
 if (failures) { console.error(failures + ' SEO verification(s) failed'); process.exit(1); }
 console.log('SEO static verification complete.');
+
+check(!(vercelConfig.rewrites || []).some(r => /motion/i.test(r.source)), 'unreleased Motion routes and API are not proxied publicly');
+check(['/motion','/motion/:path*'].every(source => (vercelConfig.redirects || []).some(r => r.source === source && r.permanent === false)), 'Motion routes are temporarily redirected');
