@@ -167,6 +167,21 @@ for (const rel of ['tools/whatsapp-link/index.html', 'tools/roi-calculator/index
   fs.writeFileSync(file, html);
 }
 
+// Temporary year-end offer switch. Set LOOKAL_PROMO_ENABLED=false on Vercel to
+// hide the campaign on both pages without altering standard tier pricing.
+const yearEndPromoEnabled = process.env.LOOKAL_PROMO_ENABLED !== 'false';
+if (!yearEndPromoEnabled) {
+  for (const rel of ['index.html', 'iklan/index.html']) {
+    const file = path.join(out, rel);
+    if (!fs.existsSync(file)) continue;
+    const source = fs.readFileSync(file, 'utf8');
+    const updated = source
+      .replace(/<aside class="lookal-promo" id="tawaran-hujung-tahun"[\s\S]*?<\/aside>/, '')
+      .replace(/<style id="lookal-year-end-promo-style">[\s\S]*?<\/style>/, '');
+    fs.writeFileSync(file, updated);
+  }
+}
+
 // Raw video files are build inputs only. Do not ship them in the public deployment.
 fs.rmSync(path.join(out, 'assets/screens'), { recursive: true, force: true });
 fs.rmSync(path.join(out, 'assets/video'), { recursive: true, force: true });
