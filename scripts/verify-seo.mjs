@@ -44,6 +44,15 @@ check(advert.includes('Premium Fullscreen · 15 saat'), 'advertiser page describ
 check(advert.includes('Premium Extended Fullscreen · 30 saat'), 'advertiser page describes 30s fullscreen');
 check(home.includes('Premium Fullscreen · 15 saat'), 'homepage static pricing describes 15s fullscreen');
 check(home.includes('Premium Extended Fullscreen · 30 saat'), 'homepage static pricing describes 30s fullscreen');
+for (const [pageName, page] of [['homepage',home],['advertiser',advert]]) {
+  check(page.includes('id="tawaran-hujung-tahun"') && page.includes('Diskaun 50% untuk slot iklan LOOKaL.'), pageName + ' carries the same public year-end offer');
+  check(['<s>RM2</s> <b>RM1</b>','<s>RM4</s> <b>RM2</b>','<s>RM6</s> <b>RM3</b>'].every(pair => page.includes(pair)), pageName + ' shows correct half-price figures for 8s 15s and 30s');
+  check(page.includes('Tarikh tamat, kelayakan dan harga akhir perlu disahkan'), pageName + ' does not imply unverified checkout discounts or expiry');
+  check(page.includes('Tuntut tawaran melalui WhatsApp') && page.includes('wa.me/60123533587'), pageName + ' has a direct verified human offer-enquiry CTA');
+}
+check(home.includes('RM2 <span>/ hari</span>') && home.includes('RM4 <span>/ hari</span>') && home.includes('RM6 <span>/ hari</span>'), 'regular baseline prices remain available under promotional banner');
+check(read('scripts/build-static.mjs').includes("LOOKAL_PROMO_ENABLED !== 'false'"), 'promotion can be hidden using the build-time toggle without changing prices');
+
 check(home.includes('Skrin penuh selama 15 saat. Untuk satu tawaran atau mesej utama yang ringkas.'), '15s homepage tier explains concise-message use case');
 check(home.includes('Skrin penuh selama 30 saat. Lebih ruang masa untuk memperkenalkan produk atau perkhidmatan.'), '30s homepage tier explains extended-message use case');
 check(advert.includes('Skrin penuh selama 15 saat untuk satu tawaran atau mesej utama yang ringkas. Harga asas: RM4 sehari bagi satu lokasi.'), '15s advertiser tier describes content and accurate per-location daily price');
