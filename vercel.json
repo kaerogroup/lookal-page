@@ -1,20 +1,6 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [
-    {
-      "source": "/motion",
-      "destination": "https://lookal-snap2ads-test.vercel.app/motion/"
-    },
-    {
-      "source": "/motion/:path*",
-      "destination": "https://lookal-snap2ads-test.vercel.app/motion/:path*"
-    },
-    {
-      "source": "/api/generate-motion-direction",
-      "destination": "https://lookal-snap2ads-test.vercel.app/api/generate-motion-direction"
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -130,6 +116,18 @@
           "value": "no-cache, no-store, must-revalidate"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/motion",
+      "destination": "/tools/whatsapp-link/",
+      "permanent": false
+    },
+    {
+      "source": "/motion/:path*",
+      "destination": "/tools/whatsapp-link/",
+      "permanent": false
     }
   ]
 }
